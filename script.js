@@ -212,7 +212,8 @@ function retirerDuPanier(id) {
 // Vide tout le panier
 function viderPanier() {
   panier = [];
-  afficherPanier();``
+  afficherPanier();
+  ``;
 }
 
 // Calcule le total à payer
@@ -221,7 +222,7 @@ function calculerTotal() {
 
   panier.forEach(function (ligne) {
     const produit = trouverProduit(ligne.id);
-    total = produit.prix * ligne.quantite;
+    total += produit.prix * ligne.quantite;
   });
 
   return total;
