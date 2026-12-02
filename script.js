@@ -5,29 +5,113 @@
 // ---------- 1. Les données : les produits en vente ----------
 
 const produits = [
-  { id: 1,  nom: "Poivre blanc de Penja",   categorie: "alimentation", prix: 2500,  icone: "🌶️", couleur: "#fbe4d0" },
-  { id: 2,  nom: "Miel d'Oku",              categorie: "alimentation", prix: 5000,  icone: "🍯", couleur: "#fff0b8" },
-  { id: 3,  nom: "Café arabica de l'Ouest", categorie: "alimentation", prix: 3500,  icone: "☕", couleur: "#ead8c8" },
-  { id: 4,  nom: "Chocolat noir de cacao",  categorie: "alimentation", prix: 2000,  icone: "🍫", couleur: "#e8d4cc" },
-  { id: 5,  nom: "Huile de palme rouge",    categorie: "alimentation", prix: 1500,  icone: "🌴", couleur: "#d9ecd6" },
-  { id: 6,  nom: "Sac en raphia",           categorie: "artisanat",    prix: 6500,  icone: "👜", couleur: "#f2e4bf" },
-  { id: 7,  nom: "Tabouret bamoun sculpté", categorie: "artisanat",    prix: 18000, icone: "🪑", couleur: "#e6d8c4" },
-  { id: 8,  nom: "Masque sculpté",          categorie: "artisanat",    prix: 12000, icone: "🎭", couleur: "#dde8d2" },
-  { id: 9,  nom: "Pagne Ankara (6 yards)",  categorie: "artisanat",    prix: 8000,  icone: "🧵", couleur: "#cfe8e0" },
-  { id: 10, nom: "Bracelet en perles",      categorie: "artisanat",    prix: 1500,  icone: "📿", couleur: "#e2dcf4" },
-  { id: 11, nom: "Beurre de karité",        categorie: "beaute",       prix: 2500,  icone: "🧴", couleur: "#f4ecd8" },
-  { id: 12, nom: "Savon noir",              categorie: "beaute",       prix: 1000,  icone: "🧼", couleur: "#dce4ea" }
+  {
+    id: 1,
+    nom: "Poivre blanc de Penja",
+    categorie: "alimentation",
+    prix: 2500,
+    icone: "🌶️",
+    couleur: "#fbe4d0",
+  },
+  {
+    id: 2,
+    nom: "Miel d'Oku",
+    categorie: "alimentation",
+    prix: 5000,
+    icone: "🍯",
+    couleur: "#fff0b8",
+  },
+  {
+    id: 3,
+    nom: "Café arabica de l'Ouest",
+    categorie: "alimentation",
+    prix: 3500,
+    icone: "☕",
+    couleur: "#ead8c8",
+  },
+  {
+    id: 4,
+    nom: "Chocolat noir de cacao",
+    categorie: "alimentation",
+    prix: 2000,
+    icone: "🍫",
+    couleur: "#e8d4cc",
+  },
+  {
+    id: 5,
+    nom: "Huile de palme rouge",
+    categorie: "alimentation",
+    prix: 1500,
+    icone: "🌴",
+    couleur: "#d9ecd6",
+  },
+  {
+    id: 6,
+    nom: "Sac en raphia",
+    categorie: "artisanat",
+    prix: 6500,
+    icone: "👜",
+    couleur: "#f2e4bf",
+  },
+  {
+    id: 7,
+    nom: "Tabouret bamoun sculpté",
+    categorie: "artisanat",
+    prix: 18000,
+    icone: "🪑",
+    couleur: "#e6d8c4",
+  },
+  {
+    id: 8,
+    nom: "Masque sculpté",
+    categorie: "artisanat",
+    prix: 12000,
+    icone: "🎭",
+    couleur: "#dde8d2",
+  },
+  {
+    id: 9,
+    nom: "Pagne Ankara (6 yards)",
+    categorie: "artisanat",
+    prix: 8000,
+    icone: "🧵",
+    couleur: "#cfe8e0",
+  },
+  {
+    id: 10,
+    nom: "Bracelet en perles",
+    categorie: "artisanat",
+    prix: 1500,
+    icone: "📿",
+    couleur: "#e2dcf4",
+  },
+  {
+    id: 11,
+    nom: "Beurre de karité",
+    categorie: "beaute",
+    prix: 2500,
+    icone: "🧴",
+    couleur: "#f4ecd8",
+  },
+  {
+    id: 12,
+    nom: "Savon noir",
+    categorie: "beaute",
+    prix: 1000,
+    icone: "🧼",
+    couleur: "#dce4ea",
+  },
 ];
 
 const nomsCategories = {
   alimentation: "Alimentation",
   artisanat: "Artisanat",
-  beaute: "Beauté"
+  beaute: "Beauté",
 };
 
 // ---------- 2. L'état de la boutique ----------
 
-let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+let panier = []; // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 
 // ---------- 3. Les éléments de la page ----------
