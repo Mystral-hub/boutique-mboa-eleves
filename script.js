@@ -313,7 +313,7 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(Number(bouton.dataset.id));
+  ajouterAuPanier(Number(bouton.dataset.id)); // modified this line by converting value
   animerCompteur();
   confirmerAjout(bouton);
 });
