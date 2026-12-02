@@ -176,7 +176,7 @@ function afficherProduits() {
           <h3 class="carte__nom">${produit.nom}</h3>
           <div class="carte__bas">
             <span class="carte__prix">${formaterPrix(produit.prix)}</span>
-            <button class="bouton bouton--ajout" type="button" data-id="${produit.id}"><span class="bouton__texte">Ajouter</span></button>
+            <button class="bouton onclick={ajouterAuPanier(produit.id)} bouton--ajout" type="button" data-id="${produit.id}"><span class="bouton__texte">Ajouter</span></button>
           </div>
         </div>
       </article>`;
@@ -212,6 +212,7 @@ function retirerDuPanier(id) {
 // Vide tout le panier
 function viderPanier() {
   panier = [];
+  afficherPanier();``
 }
 
 // Calcule le total à payer
@@ -311,7 +312,7 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(bouton.dataset.id);
+  ajouterAuPanier(Number(bouton.dataset.id));
   animerCompteur();
   confirmerAjout(bouton);
 });
